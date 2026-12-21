@@ -50,8 +50,8 @@ jobs:
         run: |
           # Same tag and revision as BetterUpdater in apps/BetterAudio.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved,
           # so the signer matches the app's verifier; the revision check stops a moved tag from reaching the private key.
-          git clone --depth 1 --branch 0.2.8 https://github.com/rokartur/BetterUpdater.git /tmp/betterupdater
-          test "$(git -C /tmp/betterupdater rev-parse HEAD)" = f3a73ecfdc44641f2c8c638e2d95eb2907302f49
+          git clone --depth 1 --branch 0.3.0 https://github.com/rokartur/BetterUpdater.git /tmp/betterupdater
+          test "$(git -C /tmp/betterupdater rev-parse HEAD)" = e8bf9b5a06af311704879ddb6d8c06d8c5b17e87
           (cd /tmp/betterupdater && swift build -c release --product betterupdater)
           echo "BU=/tmp/betterupdater/.build/release/betterupdater" >> "$GITHUB_ENV"
 
